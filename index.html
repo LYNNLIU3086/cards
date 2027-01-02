@@ -176,14 +176,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 #colors [aria-pressed=true]::before{content:"";position:absolute;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink)}
 #color{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 #del{height:48px;color:#b3261e}
-#up{display:grid;place-content:center;gap:4px;width:100%;height:176px;margin-top:8px;border-radius:10px;background:#f5f5f7;text-align:center}#up small{font-size:14px;color:var(--soft)}
-#pic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin-top:8px}
-#focus{position:relative;display:grid;place-items:center;height:176px;border-radius:8px;background:#e3e4e8;overflow:hidden;touch-action:none;cursor:crosshair}
-#focus img{max-width:100%;max-height:176px;display:block;user-select:none;-webkit-user-drag:none}
+#p-pic{height:216px}#picbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.slot2{display:flex;flex-direction:column}.addp{display:grid;place-content:center;justify-items:center;gap:3px;width:100%;height:132px;border-radius:10px;background:#f5f5f7;text-align:center}.addp small{font-size:13px;color:var(--soft);padding:0 8px}
+#lbox{display:grid;place-items:center;height:132px;border-radius:8px;overflow:hidden}#lbox img,#lbox span{max-width:76%;max-height:96px}
+.acts2{display:flex;justify-content:space-between;gap:8px;font-size:14px}.acts2 button{height:42px;color:var(--soft)}.acts2 [aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}.acts2 .x{color:#b3261e}
+#focus{position:relative;display:grid;place-items:center;height:132px;border-radius:8px;background:#e3e4e8;overflow:hidden;touch-action:none;cursor:crosshair}
+#focus img{max-width:100%;max-height:132px;display:block;user-select:none;-webkit-user-drag:none}
 #dot{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink);pointer-events:none}
-#modes{display:grid}#modes button{display:flex;align-items:center;justify-content:space-between;height:44px;border-bottom:1px solid var(--hair);color:var(--soft);text-align:left}
-#modes [aria-pressed=true]{color:var(--ink);font-weight:550}#modes [aria-pressed=true]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
-.two-t{display:flex;gap:20px}.two-t button{height:44px}#drop{color:#b3261e}
+
 #p-talk:not([hidden]){display:flex;flex-direction:column;gap:10px}
 #talk{flex:1;width:100%;min-height:96px;padding:12px 14px;border:0;border-radius:10px;background:#f5f5f7;font:16px/1.5 inherit;font-family:inherit;color:inherit;resize:none;outline:0}
 #talk:focus{box-shadow:inset 0 0 0 1.5px var(--ink)}#talk::placeholder{color:#7b7d86}
@@ -2631,9 +2631,9 @@ const SECOND={person:'back',brand:'back',base:'back',type:'back',serif:'back',pa
 const two2=d=>SECOND[d.tpl]&&/^#[0-9a-f]{6}$/i.test(d.color2||'')?d.color2:'';
 function card(d,open){
   const c=hex(d.color),t=TPL.includes(d.tpl)?d.tpl:'person',brand=t==='brand',name=d.name||d.brand;
-  const p=(k,v)=>v?`<p class="${k}">${esc(v)}</p>`:'',src=/^(data:image\/(png|jpeg|webp);base64,|blob:)/.test(d.img||'')?esc(d.img):'',ar=Math.min(12,Math.max(.1,+d.ar||1)),pos=`${+d.fx||0}% ${+d.fy||0}%`,
-    photo=src&&d.mode==='photo',lgo=src&&!photo,
-    lg=(area,max)=>{const w=Math.min(max,Math.sqrt(area*ar)).toFixed(1),st=`width:${w}px;aspect-ratio:${ar}`;return d.mode==='mono'?`<span class="lg" role="img" aria-label="${esc(d.brand||'Logo')}" style="${st};--m:url(${src})"></span>`:`<img class="lg" alt="${esc(d.brand||'Logo')}" src="${src}" style="${st}">`},
+  const p=(k,v)=>v?`<p class="${k}">${esc(v)}</p>`:'',safe=u=>/^(data:image\/(png|jpeg|webp);base64,|blob:)/.test(u||'')?esc(u):'',src=safe(d.img),lsrc=safe(d.logo),ar=Math.min(12,Math.max(.1,+d.lar||1)),pos=`${+d.fx||0}% ${+d.fy||0}%`,
+    photo=src,lgo=lsrc,
+    lg=(area,max)=>{const w=Math.min(max,Math.sqrt(area*ar)).toFixed(1),st=`width:${w}px;aspect-ratio:${ar}`;return d.lmode==='mono'?`<span class="lg" role="img" aria-label="${esc(d.brand||'Logo')}" style="${st};--m:url(${lsrc})"></span>`:`<img class="lg" alt="${esc(d.brand||'Logo')}" src="${lsrc}" style="${st}">`},
     ph=(c='')=>photo?`<div class="ph ${c}"><img alt="" src="${src}" style="object-position:${pos}"></div>`:'',has=photo?' has':'',por=()=>photo?`<img class="por" alt="" src="${src}" style="object-position:${pos}">`:'',
     bt=lgo?lg(2500,118):esc(d.brand),logo=`<div class="logo">${bt}</div>`,big=h=>`<h1 class="big"><span>${h||'&nbsp;'}</span></h1>`;
   const links=`<nav class="links">${d.links.filter(l=>T[l[0]]&&l[1].trim()).slice(0,4).map(([t,v])=>{const k=T[t],g=k.go(v.trim()),cp=t==='email'||t==='wechat';
@@ -2691,14 +2691,15 @@ const mk=(id,tpl,color,name,role,brand,city,intro,links)=>({id,tpl,color,name,ro
 const samples=()=>[mk('s','person',SW[0],'Mia Example','Ceramic Artist','Studio Mia','Los Angeles','示例：这里写客户的一句话介绍。',[['email','hello@example.com'],['web','example.com'],['phone','+1 626 555 0100']]),
  mk('s2','base',SW[2],'Sam Example','Founder','Fern','Pasadena','示例：大字落底的版式。',[['email','sam@example.com'],['web','example.org']])];
 let S={cards:samples(),at:0};
+const sort=c=>{if(c.img&&c.mode&&c.mode!=='photo'){c.logo=c.img;c.lar=c.ar;c.lmode=c.mode;c.lalpha=c.alpha;delete c.img}['mode','alpha'].forEach(k=>delete c[k]);return c};
 const good=s=>s&&Array.isArray(s.cards)&&s.cards.length&&s.cards.every(c=>Array.isArray(c.links));
-try{const s=JSON.parse(localStorage.getItem('nfc-cards'));if(good(s))S=s}catch{}
+try{const s=JSON.parse(localStorage.getItem('nfc-cards'));if(good(s)){S=s;S.cards.forEach(sort)}}catch{}
 const cur=()=>S.cards[S.at]||S.cards[S.at=0];
 const store=()=>{try{localStorage.setItem('nfc-cards',JSON.stringify(S))}catch{toast('这台设备存不下更多图片了，请先删几张旧名片')}};
 const F=['name','role','brand','city','intro'],deck=$('deck');
 /* An empty card shows faint stand-in words, never saved or exported. */
 const urls=new Map(),blobOf=u=>{if(!u)return'';if(!urls.has(u)){const [h,b]=u.split(','),a=Uint8Array.from(atob(b),c=>c.charCodeAt(0));urls.set(u,URL.createObjectURL(new Blob([a],{type:h.slice(5,h.indexOf(';'))})))}return urls.get(u)};
-const ghost=d=>({...d,img:blobOf(d.img),name:d.name||'Name',role:d.role||'Title',brand:d.brand||(d.tpl==='brand'?'Brand':'')});
+const ghost=d=>({...d,img:blobOf(d.img),logo:blobOf(d.logo),name:d.name||'Name',role:d.role||'Title',brand:d.brand||(d.tpl==='brand'?'Brand':'')});
 function size(){const W=deck.clientWidth,H=deck.clientHeight;deck.querySelectorAll('.hold').forEach(h=>{const c=h.firstElementChild,k=Math.min((W-(matchMedia('(hover:hover)').matches?116:56))/360,(H-44)/c.offsetHeight,1.15);if(k<=0)return;
   c.style.transform=`scale(${k})`;h.style.width=360*k+'px';h.style.height=c.offsetHeight*k+'px'})}
 function tint(){const c=hex(cur().color),r=document.documentElement.style,o=onC(c);r.setProperty('--ac',c);r.setProperty('--on',o);r.setProperty('--under',o==='#fff'?c:'#fff');
@@ -2735,7 +2736,7 @@ deck.addEventListener('click',e=>{const box=deck.children[S.at],d=cur(),in_=n=>{
   if(hit>=0){const all=d.links.map((l,i)=>[l,i]).filter(([l])=>l[1].trim());if(all[hit])open('link','l'+all[hit][1]);return}
   const g=ghost(d),el=[...box.querySelectorAll('.big span,.name,.title,.sub,.intro,.logo')].filter(in_).pop();
   if(el){if(el.querySelector('.lg'))return open('pic');const t=sq(el.textContent),k=F.find(k=>t&&sq(g[k])===t);if(k)return open('info','f-'+k)}
-  if([...box.querySelectorAll('.lg,.por,.ph')].some(in_))open('pic')});
+  if([...box.querySelectorAll('.lg,.por,.ph,.mk,.art')].some(in_))open('pic')});
 $('prev').onclick=()=>go(S.at-1,1);$('next').onclick=()=>go(S.at+1,1);
 new ResizeObserver(()=>{size();go(S.at)}).observe(deck);
 /* Keep the card in sight above the phone keyboard. */
@@ -2754,39 +2755,64 @@ $('form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   else if(s.t){d.tpl=s.t;tools();preview()}
   else if(s.s){surf=+s.s;tools();$('colors').scrollLeft=0}
   else if(s.c){dye(d,s.c);const x=$('colors').scrollLeft;tools();$('colors').scrollLeft=x;preview()}
-  else if(b.id==='up'||b.id==='swap')$('file').click();
-  else if(s.m){d.mode=s.m;pics();preview()}
-  else if(b.id==='drop'){['img','ar','mode','fx','fy','alpha'].forEach(k=>delete d[k]);pics();preview()}
+  else if(s.up){slot=s.up;$('file').click()}
+  else if(s.m){d.lmode=s.m;pics();preview()}
+  else if(s.drop){(s.drop==='logo'?['logo','lar','lmode','lalpha']:['img','ar','fx','fy']).forEach(k=>delete d[k]);pics();preview()}
   else if(s.x){d.links.splice(s.x,1);links();preview()}
   else if(s.k){d.links.push([s.k,'']);links();preview();$('l'+(d.links.length-1)).focus()}
   else if(b.id==='del'){if(b.textContent!=='再点一次确认删除'){b.textContent='再点一次确认删除';return}
     S.cards.splice(S.at,1);if(!S.cards.length)S.cards.push(blank());build()}});
 $('new').onclick=()=>{S.cards.unshift(blank());S.at=0;build();tab('info');$('f-name').focus()};
 /* ---------- picture ---------- */
-function pics(){const d=cur();
-  $('picbox').innerHTML=!d.img?'<button type="button" id="up">上传照片或 logo<small>照片铺满主色区域，logo 替换品牌文字</small></button>':
-  `<div id="pic"><div id="focus"><img alt="已上传的图片" src="${blobOf(d.img)}" draggable="false">${d.mode==='photo'?'<i id="dot"></i>':''}</div><div><div id="modes">${[['photo','当照片'],['logo','当 logo'],...(d.alpha?[['mono','单色 logo']]:[])].map(([m,n])=>`<button type="button" data-m="${m}" aria-pressed="${m===d.mode}">${n}</button>`).join('')}</div><div class="two-t"><button type="button" id="swap">换一张</button><button type="button" id="drop">移除</button></div></div></div>`;
+let slot='photo';
+function pics(){const d=cur(),on=onC(hex(d.color));
+  $('picbox').innerHTML=`<div class="slot2">${d.img?`<div id="focus"><img alt="已上传的照片" src="${blobOf(d.img)}" draggable="false"><i id="dot"></i></div><div class="acts2"><button type="button" data-up="photo">换一张</button><button type="button" class="x" data-drop="photo">移除</button></div>`:'<button type="button" class="addp" data-up="photo">上传照片<small>铺满主色区域</small></button>'}</div>
+  <div class="slot2">${d.logo?`<div id="lbox" style="background:${d.lmode==='mono'?hex(d.color):'#e9e9ec'};color:${on}">${d.lmode==='mono'?`<span style="width:${Math.min(76,(+d.lar||1)*60)}%;aspect-ratio:${+d.lar||1};background:currentColor;-webkit-mask:url(${blobOf(d.logo)}) center/contain no-repeat;mask:url(${blobOf(d.logo)}) center/contain no-repeat"></span>`:`<img alt="已上传的 logo" src="${blobOf(d.logo)}">`}</div><div class="acts2">${d.lalpha?`<button type="button" data-m="mono" aria-pressed="${d.lmode==='mono'}">单色</button><button type="button" data-m="logo" aria-pressed="${d.lmode!=='mono'}">原色</button>`:''}<button type="button" data-up="logo">换</button><button type="button" class="x" data-drop="logo">移除</button></div>`:'<button type="button" class="addp" data-up="logo">上传 logo<small>自动去底色，替换品牌文字</small></button>'}</div>`;
   const im=$('focus')?.querySelector('img');if(im){im.onload=dot;dot()}}
 function dot(){const o=$('dot'),im=$('focus')?.querySelector('img'),d=cur();if(!o||!im)return;o.style.left=im.offsetLeft+im.offsetWidth*d.fx/100+'px';o.style.top=im.offsetTop+im.offsetHeight*d.fy/100+'px'}
 /* Press or drag on the small picture to choose which part stays in view. */
-const aim=e=>{const im=e.target.closest?.('#focus')?.querySelector('img'),d=cur();if(!im||d.mode!=='photo'||(e.type==='pointermove'&&!e.buttons))return;
+const aim=e=>{const im=e.target.closest?.('#focus')?.querySelector('img'),d=cur();if(!im||(e.type==='pointermove'&&!e.buttons))return;
   const q=im.getBoundingClientRect(),c=x=>Math.round(Math.min(100,Math.max(0,x*100)));d.fx=c((e.clientX-q.left)/q.width);d.fy=c((e.clientY-q.top)/q.height);dot();preview()};
 $('picbox').addEventListener('pointerdown',aim);$('picbox').addEventListener('pointermove',aim);
-$('file').onchange=async()=>{const file=$('file').files[0];$('file').value='';if(!file)return;const d=cur(),u=URL.createObjectURL(file);
-  try{const im=new Image();im.src=u;await im.decode();let w=im.naturalWidth||600,h=im.naturalHeight||600;
-    const draw=(max,x0=0,y0=0,cw=w,ch=h)=>{const k=Math.min(1,max/Math.max(cw,ch)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(cw*k));c.height=Math.max(1,Math.round(ch*k));c.getContext('2d',{willReadFrequently:true}).drawImage(im,x0,y0,cw,ch,0,0,c.width,c.height);return c};
-    /* Look for transparency, and the box the artwork really fills. */
-    const t=draw(240),p=t.getContext('2d').getImageData(0,0,t.width,t.height).data;let clear=0,x1=t.width,y1=t.height,x2=-1,y2=-1;
-    for(let y=0;y<t.height;y++)for(let x=0;x<t.width;x++){const a=p[(y*t.width+x)*4+3];if(a<200)clear++;if(a>12){x1=Math.min(x1,x);x2=Math.max(x2,x);y1=Math.min(y1,y);y2=Math.max(y2,y)}}
-    const alpha=clear/(t.width*t.height)>.03&&x2>=0;let c;
-    if(alpha){const k=w/t.width,l=h/t.height;c=draw(1000,x1*k,y1*l,(x2-x1+1)*k,(y2-y1+1)*l)}else c=draw(1400);
-    d.img=alpha?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.82);d.ar=+(c.width/c.height).toFixed(3);d.alpha=alpha;d.mode=alpha?'mono':'photo';d.fx=50;d.fy=40;
-    if(cur()===d)pics();build()}
-  catch{toast('这张图打不开，换成 JPG 或 PNG 试试')}finally{URL.revokeObjectURL(u)}};
+/* Is this a logo? Looks for a clear or even background and a few flat colours,
+   then lifts the artwork off its background and trims the empty edge. */
+function readLogo(c){const W=c.width,H=c.height,g=c.getContext('2d',{willReadFrequently:true}),im=g.getImageData(0,0,W,H),p=im.data,N=W*H,far=(i,c)=>Math.hypot(p[i]-c[0],p[i+1]-c[1],p[i+2]-c[2]);
+  let clear=0;for(let i=3;i<p.length;i+=4)if(p[i]<200)clear++;
+  const alpha=clear/N>.03;let bg=null;
+  if(!alpha){const e=[];for(let x=0;x<W;x++)e.push(x*4,((H-1)*W+x)*4);for(let y=0;y<H;y++)e.push(y*W*4,(y*W+W-1)*4);
+    const mid=k=>e.map(i=>p[i+k]).sort((a,b)=>a-b)[e.length>>1],m=[mid(0),mid(1),mid(2)];if(e.filter(i=>far(i,m)<30).length/e.length>.92)bg=m;else return null}
+  const bins=new Map();let fore=0;const solid=i=>alpha?p[i+3]>230:far(i,bg)>70;
+  for(let i=0;i<p.length;i+=4)if(solid(i)){fore++;const k=(p[i]>>4)<<8|(p[i+1]>>4)<<4|p[i+2]>>4,b=bins.get(k)||[0,0,0,0];b[0]++;b[1]+=p[i];b[2]+=p[i+1];b[3]+=p[i+2];bins.set(k,b)}
+  if(fore/N<.002)return null;
+  const top=[...bins.values()].sort((a,b)=>b[0]-a[0]),flat=top.slice(0,8).reduce((n,b)=>n+b[0],0)/fore>.6,F=top[0].slice(1).map(v=>v/top[0][0]);
+  let same=0;for(let i=0;i<p.length;i+=4)if(solid(i)&&far(i,F)<75)same++;const one=same/fore>.9;
+  if(bg){const v=F.map((x,k)=>x-bg[k]),L=v[0]**2+v[1]**2+v[2]**2;
+    for(let i=0;i<p.length;i+=4){let a;if(one){a=Math.min(1,Math.max(0,((p[i]-bg[0])*v[0]+(p[i+1]-bg[1])*v[1]+(p[i+2]-bg[2])*v[2])/L));a=a<.06?0:a>.9?1:a;for(let k=0;k<3;k++)p[i+k]=F[k]}
+      else{const t=Math.min(1,Math.max(0,(far(i,bg)-22)/58));a=t*t*(3-2*t);if(a>0&&a<1)for(let k=0;k<3;k++)p[i+k]=Math.min(255,Math.max(0,(p[i+k]-(1-a)*bg[k])/a))}
+      p[i+3]=a*255}
+    g.putImageData(im,0,0)}
+  let x1=W,y1=H,x2=-1,y2=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(p[(y*W+x)*4+3]>24){if(x<x1)x1=x;if(x>x2)x2=x;if(y<y1)y1=y;if(y>y2)y2=y}
+  if(x2<0)return null;const o=document.createElement('canvas'),w=x2-x1+1,h=y2-y1+1,k=Math.min(1,800/Math.max(w,h));o.width=Math.max(1,Math.round(w*k));o.height=Math.max(1,Math.round(h*k));const q=o.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(c,x1,y1,w,h,0,0,o.width,o.height);
+  return{canvas:o,flat,one,F,lifted:!!bg}}
+$('file').onchange=()=>{const file=$('file').files[0];$('file').value='';if(file)take(file,slot)};
+async function take(file,where,sure){const d=cur(),u=URL.createObjectURL(file),svg=/svg/.test(file.type);
+  try{const im=new Image();im.src=u;await im.decode();const w=im.naturalWidth||600,h=im.naturalHeight||600;
+    const draw=(max,back)=>{const k=svg?max/Math.max(w,h):Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);return c};
+    const keep=JSON.stringify(d),found=where==='logo'||!sure?readLogo(draw(1000)):null,isLogo=where==='logo'||(found&&found.flat);
+    if(isLogo){const c=found?found.canvas:draw(800);d.logo=c.toDataURL('image/png');d.lar=+(c.width/c.height).toFixed(3);d.lalpha=!!found;const C=[1,3,5].map(i=>parseInt(hex(d.color).slice(i,i+2),16));
+      /* One flat colour, or one that would vanish on this card: print it in the card's own ink. */
+      d.lmode=found&&(found.one||Math.hypot(...C.map((v,k)=>v-found.F[k]))<110)?'mono':'logo';
+      if(where==='photo')toast('认出这是 logo，已经放到 logo 的位置',()=>{const o=S.cards.find(x=>x.id===d.id);if(!o)return;['logo','lar','lmode','lalpha'].forEach(k=>delete o[k]);Object.assign(o,JSON.parse(keep));S.at=S.cards.indexOf(o);take(file,'photo',1)},'当照片用');
+      else if(!found)toast('这张底色比较复杂，没法自动去掉，换透明 PNG 效果更好');else if(found.lifted)toast('已经去掉 logo 的底色')}
+    else{const clear=found&&!found.lifted,c=draw(clear?900:1400);d.img=clear?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.82);d.ar=+(c.width/c.height).toFixed(3);d.fx=50;d.fy=40}
+    build()}
+  catch(e){toast('这张图打不开，换成 JPG、PNG 或 SVG 试试')}finally{URL.revokeObjectURL(u)}}
+/* Drop a file anywhere on the app. */
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=[...(e.dataTransfer?.files||[])].find(f=>/^image\//.test(f.type));if(f){tab('pic');take(f,e.target.closest?.('#lbox,[data-up=logo]')?'logo':'photo')}});
 /* ---------- say it in one go ---------- */
 const TONE={blue:SW[0],orange:SW[1],black:SW[2],green:SW[3],burgundy:SW[4],yellow:SW[5],lilac:SW[6],'light blue':SW[7],stone:SW[8]};
-let ask=null,dict=null,rec=null,talking=false,before=null,tt;
-const toast=(m,undo)=>{$('toast').firstChild.textContent=m;$('undo').hidden=!undo;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?9000:4000)};
+let act=null,ask=null,dict=null,rec=null,talking=false,before=null,tt;
+const toast=(m,undo,label='撤销')=>{act=typeof undo==='function'?undo:null;$('undo').textContent=label;$('toast').firstChild.textContent=m;$('undo').hidden=!undo;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?9000:4000)};
 let base='';const hear=(x,done)=>{const gap=base&&!/[\s，。,.]$/.test(base)?'，':'';$('talk').value=base+(x?gap+x:'');if(done)base=$('talk').value;S.draft=$('talk').value;$('talk').scrollTop=1e5;store()};
 const mic=on=>{talking=on;$('mic').classList.toggle('on',on);$('mic').lastChild.textContent=on?'说完了':'开始说'};
 function hush(){if(!talking)return Promise.resolve();if(dict)return Promise.resolve(dict.stop()).catch(()=>{}).then(()=>mic(false));rec?.stop();mic(false);return Promise.resolve()}
@@ -2831,13 +2857,13 @@ $('parse').onclick=async()=>{await hush();const t=$('talk').value.trim();if(!t){
   if(cur().id!==id){const i=S.cards.findIndex(c=>c.id===id);if(i<0)return;S.at=i;go(i)}
   const n=pour(o);if(!n){toast('没有认出信息，试试说“名字是…，邮箱是…”');return}
   $('talk').value=S.draft=base='';fields();preview();tab('info');toast(`填好 ${n} 项，核对一下拼写`,1)};
-$('undo').onclick=()=>{const o=JSON.parse(before),i=S.cards.findIndex(c=>c.id===o.id);if(i>=0){S.cards[i]=o;S.at=i;build()}$('toast').hidden=true};
+$('undo').onclick=()=>{if(act){const f=act;act=null;$('toast').hidden=true;f();return}const o=JSON.parse(before),i=S.cards.findIndex(c=>c.id===o.id);if(i>=0){S.cards[i]=o;S.at=i;build()}$('toast').hidden=true};
 /* ---------- print ---------- */
 const SIZE=[['美国名片','3.5 × 2 in',252,144,9],['中国名片','90 × 54 mm',255.118,153.071,8.504],['NFC 卡','85.6 × 54 mm',242.646,153.014,8.504]];let sz=0;
 function faces(d,[,,w,h,b]){
   const c=hex(d.color),t=TPL.includes(d.tpl)?d.tpl:'person',name=d.name||d.brand,mark=d.brand||d.name,seed=(d.name+d.brand).toLowerCase();
-  const src=d.img?blobOf(d.img):'',photo=src&&d.mode==='photo',lgo=src&&!photo,ar=Math.min(12,Math.max(.1,+d.ar||1)),pos=`${+d.fx||0}% ${+d.fy||0}%`;
-  const p=(v,k='')=>v?`<p class="${k}">${esc(v)}</p>`:'',lg=(a,m)=>{const x=Math.min(m,Math.sqrt(a*ar));return`<${d.mode==='mono'?'span':'img'} class="lg" ${d.mode==='mono'?'data-':''}src="${src}" style="width:${x}px;height:${x/ar}px"></${d.mode==='mono'?'span':'img'}>`.replace('</img>','')};
+  const src=blobOf(d.img),photo=src,lsrc=blobOf(d.logo),lgo=lsrc,ar=Math.min(12,Math.max(.1,+d.lar||1)),pos=`${+d.fx||0}% ${+d.fy||0}%`;
+  const p=(v,k='')=>v?`<p class="${k}">${esc(v)}</p>`:'',lg=(a,m)=>{const x=Math.min(m,Math.sqrt(a*ar));return`<${d.lmode==='mono'?'span':'img'} class="lg" ${d.lmode==='mono'?'data-':''}src="${lsrc}" style="width:${x}px;height:${x/ar}px"></${d.lmode==='mono'?'span':'img'}>`.replace('</img>','')};
   const big=(x,k='',cap=.5)=>`<div class="big ${k}" data-cap="${cap}"><span>${x}</span></div>`,mk=(k,cap)=>lgo?lg(60000,820):big(esc(mark),k,cap),lo=lgo?`<div class="lo">${lg(7200,250)}</div>`:p(d.brand,'lo');
   const ph=(k='')=>photo?`<div class="ph ${k}"><img src="${src}" style="object-position:${pos}">${k?'':`<div class="ov"></div>`}</div>`:'',por=()=>photo?`<img class="por" src="${src}" style="object-position:${pos}">`:'';
   /* On paper nothing can be tapped, so every line says the whole thing. */
@@ -2925,10 +2951,10 @@ $('make').onclick=()=>{const d=cur();
   const bad=d.links.find(l=>l[0]==='email'&&l[1].trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(l[1].trim()));
   if(bad&&warned!==d.id+bad[1]){warned=d.id+bad[1];tab('link');toast('邮箱好像不完整，改好或再点一次导出');return}
   const size=x=>new TextEncoder().encode(x.replace(/^https:\/\//,'')).length+8; // NDEF + TLV overhead
-  const long=size(HOST+'#'+pack(d))>888,pic=inClaude&&(!!d.img||long); // the public copy never asks anyone to upload a file
+  const long=size(HOST+'#'+pack(d))>888,pic=inClaude&&(!!d.img||!!d.logo||long); // the public copy never asks anyone to upload a file
   url=pic?(inClaude?HOST:location.href.replace(/[^/]*$/,''))+fname(d):(inClaude?HOST:location.origin+location.pathname)+'#'+pack(d);
-  $('sheet').classList.toggle('pic',pic);$('savenote').textContent=pic?(d.img?'这张名片带图片':'这张名片内容比较长')+'，要先把下载的文件上传到 cards 仓库，文件名不要改。上传后链接和二维码才能打开。':'上传到 cards 仓库后网址固定，改内容不用重写卡。';if(pic)$('savenote').hidden=false;
-  if(!inClaude){$('savenote').hidden=!d.img;$('savenote').textContent='碰卡打开的名片暂时不带图片，会用颜色和文字代替。印刷版里有图片。'}$('url').value=url;$('url').hidden=true;$('who').textContent=d.tpl!=='person'&&d.tpl!=='mono'&&d.tpl!=='poster'&&d.tpl!=='badge'&&d.tpl!=='side'?d.brand||d.name:d.name||d.brand;
+  $('sheet').classList.toggle('pic',pic);$('savenote').textContent=pic?(d.img||d.logo?'这张名片带图片':'这张名片内容比较长')+'，要先把下载的文件上传到 cards 仓库，文件名不要改。上传后链接和二维码才能打开。':'上传到 cards 仓库后网址固定，改内容不用重写卡。';if(pic)$('savenote').hidden=false;
+  if(!inClaude){$('savenote').hidden=!d.img&&!d.logo;$('savenote').textContent='碰卡打开的名片暂时不带照片和 logo，会用颜色和文字代替。印刷版里都有。'}$('url').value=url;$('url').hidden=true;$('who').textContent=d.tpl!=='person'&&d.tpl!=='mono'&&d.tpl!=='poster'&&d.tpl!=='badge'&&d.tpl!=='side'?d.brand||d.name:d.name||d.brand;
   const n=size(url);
   $('chip').textContent=n<=144?'NTAG213、215、216 的卡都能写。':n<=504?'请用 NTAG215 或 216 的卡，NTAG213 装不下。':n<=888?'只有 NTAG216 的卡装得下。缩短介绍可以改用 215。':'内容太长，NFC 卡装不下。请缩短介绍或联系方式。';
   $('copy').textContent='复制链接';
@@ -2955,8 +2981,8 @@ $('save').onclick=async()=>{const d=cur(),data=page(d),filename=fname(d);
   if(dl){try{await dl.save({filename,data})}catch{toast('没有下载')}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html'}));a.download=filename;a.click()};
 window.__page=()=>page(cur());
-const start=s=>{if(good(s)){const old=S.cards;S=s;S.cards.forEach(c=>{if(c.had){delete c.had;const o=old.find(x=>x.id===c.id);if(o?.img)c.img=o.img}})}$('talk').value=base=S.draft||'';build()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,cards:S.cards.map(({img,...c})=>img?{...c,had:1}:c)}));hot?.ready?hot.ready(start):start(hot?.data);
+const start=s=>{if(good(s)){const old=S.cards;S=s;S.cards.forEach(c=>{if(c.had){delete c.had;const o=old.find(x=>x.id===c.id);if(o?.img)c.img=o.img;if(o?.logo)c.logo=o.logo}sort(c)})}$('talk').value=base=S.draft||'';build()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,cards:S.cards.map(({img,logo,...c})=>img||logo?{...c,had:1}:c)}));hot?.ready?hot.ready(start):start(hot?.data);
 }
 }
 </script>
