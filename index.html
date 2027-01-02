@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<link rel="icon" href="app-icon-192.png" type="image/png">
+<link rel="icon" href="favicon.png" type="image/png">
 <link data-app rel="manifest" href="manifest.webmanifest">
 <link data-app rel="apple-touch-icon" href="app-icon-180.png">
 <meta data-app name="apple-mobile-web-app-capable" content="yes">
@@ -114,6 +114,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .cp.side .info{display:flex;flex-direction:column;gap:14px;padding:var(--pad)}
 .cp.side .link{display:block;min-height:0;padding:7px 0}.cp.side .link b{display:block}
 .cp.side .what svg{display:none}.cp.side .what{font-size:13px}
+/* The second surface in a colour of its own */
+.cp .tint .sub,.cp .tint .what,.cp .tint .intro,.cp .tint .title,.cp .tint .logo{color:inherit}
+.cp.mono .tint .title,.cp.mono .tint .intro{color:inherit}.cp:not(.duo) .tint .sub,.cp .tint .what{opacity:.82}.cp .tint .band .sub{opacity:1}
 @media (hover:hover){.cp .link:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
 @container (max-width:320px){.cp .face{padding:16px}.cp .link,.cp .intro,.cp .sub{font-size:13.5px}.cp .what{gap:6px}.cp .title{font-size:16px}}
 @media (prefers-reduced-motion:no-preference){.cp.open .back{transform-origin:50% 0;animation:unfold .8s .15s cubic-bezier(.2,.75,.25,1) backwards}@keyframes unfold{from{transform:rotateX(-86deg);filter:brightness(.4)}}}
@@ -150,7 +153,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .tabs{order:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 8px;border-top:1px solid var(--hair)}
 .tabs button{display:grid;justify-items:center;align-content:center;gap:4px;height:60px;font-size:12px;line-height:1.2;color:#85878f;transition:color .2s}
 .tabs button[aria-selected=true]{color:var(--ink);font-weight:550}
-#form{display:flex;flex-direction:column}#p-style{height:158px}#p-color{height:84px}#p-pic,#p-talk{height:204px}
+#form{display:flex;flex-direction:column}#p-style{height:158px}#p-color{height:124px}#surf{display:flex;gap:22px}#surf button{height:40px;color:#85878f}#surf [aria-pressed=true]{color:var(--ink);font-weight:550;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px}#surf:empty{display:none}#p-pic,#p-talk{height:204px}
 .pane{height:212px;overflow-y:auto;padding:8px 22px 10px;overscroll-behavior:contain}
 .f{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;min-height:48px;border-bottom:1px solid var(--hair)}
 .f>span,.f>label{color:var(--soft)}
@@ -199,7 +202,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 </style>
 <div class="tabs" role="tablist"><button type="button" role="tab" data-p="style" aria-selected="true"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.500" width="14" height="6.500" rx="1"/><rect x="3" y="11" width="14" height="6.500" rx="1"/></svg>模版</button><button type="button" role="tab" data-p="color" aria-selected="false"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500c3 3.600 5 6 5 8.700a5 5 0 0 1-10 0c0-2.700 2-5.100 5-8.700z"/></svg>颜色</button><button type="button" role="tab" data-p="pic" aria-selected="false"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.500" y="3.500" width="15" height="13" rx="1.500"/><circle cx="7" cy="8" r="1.300"/><path d="m3 14.500 4.500-3.500 3 2.300 3.200-3.300 3.800 3.500"/></svg>图片</button><button type="button" role="tab" data-p="info" aria-selected="false"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6V4h12v2M10 4v12M7.500 16h5"/></svg>文字</button><button type="button" role="tab" data-p="link" aria-selected="false"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.300 11.700a3.300 3.300 0 0 0 4.700 0l3-3A3.300 3.300 0 0 0 11.300 4l-1 1M11.700 8.300a3.300 3.300 0 0 0-4.700 0l-3 3A3.300 3.300 0 0 0 8.700 16l1-1"/></svg>联系</button><button type="button" role="tab" data-p="talk" aria-selected="false"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><rect x="7.300" y="2.500" width="5.400" height="9.500" rx="2.700"/><path d="M4.500 9.500a5.500 5.500 0 0 0 11 0M10 15v2.500"/></svg>语音</button></div>
 <div class="pane" id="p-style"><div id="tpl"></div></div>
-<div class="pane" id="p-color" hidden><div id="colors"></div></div>
+<div class="pane" id="p-color" hidden><div id="surf" role="group" aria-label="给哪一面上色"></div><div id="colors"></div></div>
 <div class="pane" id="p-pic" hidden><input type="file" id="file" accept="image/*" hidden><div id="picbox"></div></div>
 <div class="pane" id="p-talk" hidden><textarea id="talk" aria-label="客户信息" placeholder="一口气说完或粘贴进来，例如：她叫 Mia Chen，陶艺师，工作室叫 Studio Mia，在洛杉矶，邮箱 mia@example.com，用黑色的落底模版。"></textarea><div class="acts"><button type="button" id="mic" hidden><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><rect x="7.300" y="2.500" width="5.400" height="9.500" rx="2.700"/><path d="M4.500 9.500a5.500 5.500 0 0 0 11 0M10 15v2.500"/></svg><span>开始说</span></button><button type="button" id="parse">填进名片</button></div></div>
 <div class="pane" id="p-info" hidden>
@@ -2623,6 +2626,9 @@ function art(seed,w,h,cls){let n=2166136261;for(const ch of seed)n=Math.imul(n^c
     const d=['M0 0H1A1 1 0 0 1 0 1Z','M0 0H1V1A1 1 0 0 1 0 0Z','M0 0A.5.5 0 0 0 1 0Z M0 .5A.5.5 0 0 0 1 .5Z','M0 .5A.5.5 0 1 0 1 .5A.5.5 0 1 0 0 .5Z','M0 0H1V.5H0Z',''][k];
     if(d)o+=`<path transform="translate(${x} ${y}) rotate(${q} .5 .5)" d="${d}"/>`}
   return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${o}</svg>`}
+/* Which surface the second colour paints: the other face, or the paper around a band or strip. */
+const SECOND={person:'back',brand:'back',base:'back',type:'back',serif:'back',pattern:'back',invert:'front',mono:'one',badge:'one',side:'one'};
+const two2=d=>SECOND[d.tpl]&&/^#[0-9a-f]{6}$/i.test(d.color2||'')?d.color2:'';
 function card(d,open){
   const c=hex(d.color),t=TPL.includes(d.tpl)?d.tpl:'person',brand=t==='brand',name=d.name||d.brand;
   const p=(k,v)=>v?`<p class="${k}">${esc(v)}</p>`:'',src=/^(data:image\/(png|jpeg|webp);base64,|blob:)/.test(d.img||'')?esc(d.img):'',ar=Math.min(12,Math.max(.1,+d.ar||1)),pos=`${+d.fx||0}% ${+d.fy||0}%`,
@@ -2651,11 +2657,12 @@ function card(d,open){
     side:()=>`<section class="face one"><div class="strip${has}">${ph()}${big(esc(name))}</div><div class="info">${logo}<div>${p('title',d.role)}${p('sub',d.city)}</div>${p('intro',d.intro)}<div class="push">${links}</div></div></section>`
   }[t];
   const two=()=>`<section class="face front${has}">${ph()}${brand&&lgo?lg(26000,600):big(esc(brand?d.brand||d.name:d.name))}<div class="row"><p class="intro">${esc(d.intro)}</p></div></section><section class="face back"><div class="row">${logo}<div>${brand?p('title',d.name)+p('sub',d.role):p('title',d.role)}${p('sub',d.city)}</div></div>${links}</section>`;
-  return `<div class="cp ${t}${DUO.includes(t)?' duo':''}${open?' open':''}" style="--c:${c};--o:${onC(c)};--i:${inkC(c)}">${(html||two)()}</div>`;
+  return `<div class="cp ${t}${DUO.includes(t)?' duo':''}${open?' open':''}" style="--c:${c};--o:${onC(c)};--i:${inkC(c)}">${dress((html||two)(),d)}</div>`;
 }
+const dress=(h,d)=>{const c=two2(d);return c?h.replace(new RegExp('class="face '+SECOND[d.tpl]+'([^"]*)"'),(m,x)=>x.includes(' has')?m:`class="face ${SECOND[d.tpl]}${x} tint" style="background-color:${c};color:${onC(c)};--i:${onC(c)}"`):h};
 /* Runs on every card, and is copied into exported pages. */
 function live(root){
-  const fit=()=>{root.querySelectorAll('.big').forEach(b=>{b.style.fontSize='';const c=b.firstElementChild,v=b.closest('.side'),w=v?b.clientHeight:b.clientWidth,s=v?c.offsetHeight:c.offsetWidth;const z=parseFloat(getComputedStyle(b).fontSize);if(w&&s&&b.classList.contains('fill'))b.style.fontSize=Math.min(z*w/s*.985,w*.56)+'px';else if(w&&s>w)b.style.fontSize=z*w/s*.985+'px'});root.querySelectorAll('.logo').forEach(l=>{l.style.fontSize='';const w=l.clientWidth,s=l.scrollWidth;if(w>0&&s>w)l.style.fontSize=Math.max(11,parseFloat(getComputedStyle(l).fontSize)*w/s*.97)+'px'})};
+  const fit=()=>{root.querySelectorAll('.link b,.ln b').forEach(b=>{b.style.fontSize='';const w=b.clientWidth,s=b.scrollWidth;if(w&&s>w)b.style.fontSize=Math.max(10.5,parseFloat(getComputedStyle(b).fontSize)*w/s*.98)+'px'});root.querySelectorAll('.big').forEach(b=>{b.style.fontSize='';const c=b.firstElementChild,v=b.closest('.side'),w=v?b.clientHeight:b.clientWidth,s=v?c.offsetHeight:c.offsetWidth;const z=parseFloat(getComputedStyle(b).fontSize);if(w&&s&&b.classList.contains('fill'))b.style.fontSize=Math.min(z*w/s*.985,w*.56)+'px';else if(w&&s>w)b.style.fontSize=z*w/s*.985+'px'});root.querySelectorAll('.logo').forEach(l=>{l.style.fontSize='';const w=l.clientWidth,s=l.scrollWidth;if(w>0&&s>w)l.style.fontSize=Math.max(11,parseFloat(getComputedStyle(l).fontSize)*w/s*.97)+'px'})};
   fit();document.fonts&&document.fonts.ready.then(fit);
   if(!root._on){root._on=1;addEventListener('resize',fit);
   root.addEventListener('click',e=>{const a=e.target.closest('[data-copy]');if(!a)return;if(a.getAttribute('href')==='#')e.preventDefault();
@@ -2664,11 +2671,11 @@ function live(root){
 /* ---------- link encoding: the whole card travels inside the link ---------- */
 /* TPL and KEYS are stored by position in links already written to cards: only ever add at the end. */
 const KEYS=Object.keys(T);
-const pack=d=>{const a=[1,Math.max(0,TPL.indexOf(d.tpl)),hex(d.color).slice(1),d.name,d.role,d.brand,d.city,d.intro,...d.links.filter(l=>l[1].trim()).slice(0,4).flatMap(l=>[KEYS.indexOf(l[0]),tidy(l[0],l[1])])];
+const pack=d=>{const a=[1,Math.max(0,TPL.indexOf(d.tpl)),hex(d.color).slice(1)+(two2(d)?'.'+two2(d).slice(1):''),d.name,d.role,d.brand,d.city,d.intro,...d.links.filter(l=>l[1].trim()).slice(0,4).flatMap(l=>[KEYS.indexOf(l[0]),tidy(l[0],l[1])])];
   return btoa(String.fromCharCode(...new TextEncoder().encode(a.map(x=>String(x).replace(/\s+/g,' ').trim()).join('\n')))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unpack=s=>{try{const a=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split('\n');
   if(a[0]!=='1'||a.length<8)return null;const links=[];for(let i=8;i+1<a.length;i+=2)if(KEYS[a[i]])links.push([KEYS[a[i]],a[i+1]]);
-  return{tpl:TPL[a[1]]||'person',color:hex('#'+a[2]),name:a[3],role:a[4],brand:a[5],city:a[6],intro:a[7],links}}catch{return null}};
+  return{tpl:TPL[a[1]]||'person',color:hex('#'+a[2].split('.')[0]),color2:a[2].includes('.')?'#'+a[2].split('.')[1]:'',name:a[3],role:a[4],brand:a[5],city:a[6],intro:a[7],links}}catch{return null}};
 
 const inClaude=!!window.claude||!/github\.io$/.test(location.hostname);
 const shown=location.hash.length>20?unpack(location.hash.slice(1)):null;
@@ -2700,11 +2707,18 @@ function tint(){const c=hex(cur().color),r=document.documentElement.style,o=onC(
 function preview(){deck.children[S.at].querySelector('.hold>div').innerHTML=card(ghost(cur()));live(deck);size();tint();store()}
 let hold=0;const go=(i,smooth)=>{hold=Date.now()+(smooth?0:250);deck.scrollTo({left:i*deck.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})};
 function build(){S.at=Math.min(Math.max(S.at|0,0),S.cards.length-1);deck.innerHTML=S.cards.map(c=>`<div class="slide" inert><div class="hold"><div>${card(ghost(c))}</div></div></div>`).join('');live(deck);size();go(S.at);fields();tint();store()}
-const ORDER=[['base','落底'],['type','打字机'],['invert','反白'],['serif','衬线'],['pattern','图形'],['person','经典'],['brand','品牌'],['mono','留白'],['poster','海报'],['badge','胸牌'],['side','侧标']];let seen='';
+const ORDER=[['base','落底'],['type','打字机'],['invert','反白'],['serif','衬线'],['pattern','图形'],['person','经典'],['brand','品牌'],['mono','留白'],['poster','海报'],['badge','胸牌'],['side','侧标']];let seen='',surf=0;
+const surfaces=d=>({back:[[0,'正面'],[1,'背面']],front:[[1,'正面'],[0,'背面']],one:[[0,'主色'],[1,'底色']]})[SECOND[d.tpl]];
+/* Unset, the second surface follows the layout: same stock as the front, or white. */
+const plain2=d=>['base','type','serif','pattern'].includes(d.tpl)?hex(d.color):'#ffffff';
+const dye=(d,c)=>{if(!surf)d.color=c;else if(c===plain2(d))delete d.color2;else d.color2=c};
 function tools(){const d=cur();
   const x=$('tpl').scrollLeft;
   $('tpl').innerHTML=ORDER.map(([t,n])=>`<button type="button" data-t="${t}" aria-pressed="${t===d.tpl}"><span class="th" aria-hidden="true"><span>${card({...ghost(d),tpl:t}).replace(/<a /g,'<span ').replace(/<\/a>/g,'</span>')}</span></span>${n}</button>`).join('');live($('tpl'));$('tpl').scrollLeft=x;if(seen!==d.id+d.tpl){seen=d.id+d.tpl;const b=$('tpl').querySelector('[aria-pressed=true]');$('tpl').scrollLeft=b.offsetLeft-$('tpl').clientWidth/2+33}
-  $('colors').innerHTML=SW.map(c=>`<button type="button" data-c="${c}" aria-label="颜色 ${c}" aria-pressed="${c===d.color}"><i style="background:${c}"></i></button>`).join('')+`<label aria-pressed="${!SW.includes(d.color)}"><i style="background:${SW.includes(d.color)?'conic-gradient(from 90deg,#e9a5a0,#ecd79a,#a9d3b4,#a4c8e8,#c4b2e6,#e9a5a0)':hex(d.color)}"></i><input type="color" id="color" aria-label="自选颜色" value="${hex(d.color)}"></label>`}
+  const names=surfaces(d);if(!names)surf=0;
+  $('surf').innerHTML=names?names.map(([v,n])=>`<button type="button" data-s="${v}" aria-pressed="${v===surf}">${n}</button>`).join(''):'';
+  const now=surf?two2(d)||plain2(d):d.color,list=surf?[...new Set([plain2(d),'#ffffff',...SW])]:SW;
+  $('colors').innerHTML=list.map(c=>`<button type="button" data-c="${c}" aria-label="颜色 ${c}" aria-pressed="${c===now}"><i style="background:${c}"></i></button>`).join('')+`<label aria-pressed="${!list.includes(now)}"><i style="background:${list.includes(now)?'conic-gradient(from 90deg,#e9a5a0,#ecd79a,#a9d3b4,#a4c8e8,#c4b2e6,#e9a5a0)':hex(now)}"></i><input type="color" id="color" aria-label="自选颜色" value="${hex(now)}"></label>`}
 const test=(t,v)=>{const h=v.trim()&&T[t].go(v.trim()).h;return h&&/^https:/.test(h)?` href="${esc(h)}"`:''};
 function links(){const d=cur();
   $('links').innerHTML=d.links.map(([t,v],i)=>`<div class="f l"><label for="l${i}">${T[t].n}</label><input type="text" id="l${i}" data-l="${i}" placeholder="${esc(T[t].ph)}" value="${esc(v)}" autocapitalize="off" spellcheck="false"><a target="_blank" rel="noopener" aria-label="打开看看 ${T[t].n}" title="打开看看"${test(t,v)}><svg class="i" viewBox="0 0 20 20"><path d="M6 14 14.500 5.500M7.500 5.500h7v7"/></svg></a><button type="button" data-x="${i}" aria-label="移除 ${T[t].n}"><svg class="i" viewBox="0 0 20 20"><path d="m4 4 12 12M16 4 4 16"/></svg></button></div>`).join('');
@@ -2715,6 +2729,8 @@ let st;deck.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{i
 /* Tap words or the picture on the card to edit them. */
 deck.addEventListener('click',e=>{const box=deck.children[S.at],d=cur(),in_=n=>{const q=n.getBoundingClientRect();return e.clientX>=q.left-4&&e.clientX<=q.right+4&&e.clientY>=q.top-4&&e.clientY<=q.bottom+4};
   const open=(p,id)=>{tab(p);id&&$(id)?.focus({preventScroll:true})},sq=x=>String(x||'').replace(/\s/g,'');
+  /* With the colour panel open, tapping picks the surface to paint. */
+  if(!$('p-color').hidden&&surfaces(d)){const k=SECOND[d.tpl],main=k==='one'?'.strip,.band,.head i':k==='back'?'.front':'.back';if(![...box.querySelectorAll('.face')].some(in_))return;surf=[...box.querySelectorAll(main)].some(in_)?0:1;tools();$('colors').scrollLeft=0;return}
   const ls=[...box.querySelectorAll('.link,.ln')],hit=ls.findIndex(in_);
   if(hit>=0){const all=d.links.map((l,i)=>[l,i]).filter(([l])=>l[1].trim());if(all[hit])open('link','l'+all[hit][1]);return}
   const g=ghost(d),el=[...box.querySelectorAll('.big span,.name,.title,.sub,.intro,.logo')].filter(in_).pop();
@@ -2726,7 +2742,7 @@ new ResizeObserver(()=>{size();go(S.at)}).observe(deck);
 const vv=window.visualViewport;if(vv)vv.addEventListener('resize',()=>{if(vv.scale===1){document.documentElement.style.setProperty('--vh',vv.height+'px');scrollTo(0,0)}});
 $('form').onsubmit=e=>e.preventDefault();
 $('form').addEventListener('input',e=>{const t=e.target,d=cur();if(t.id==='file')return;if(t.id==='talk'){S.draft=t.value;store();return}
-  if(t.id==='color'){d.color=t.value;document.querySelectorAll('#colors [aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',b.tagName==='LABEL'));t.previousElementSibling.style.background=t.value}
+  if(t.id==='color'){dye(d,t.value);document.querySelectorAll('#colors [aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',b.tagName==='LABEL'));t.previousElementSibling.style.background=t.value}
   else if(t.dataset.l){const l=d.links[t.dataset.l];l[1]=t.value;const h=test(...l),a=t.nextElementSibling;h?a.href=T[l[0]].go(l[1].trim()).h:a.removeAttribute('href')}else d[t.id.slice(2)]=t.value;preview()});
 $('form').addEventListener('change',e=>{const i=e.target.dataset.l;if(i===undefined)return;const d=cur(),l=d.links[i];if(!l)return;
   /* A link pasted into the wrong row moves to the right kind. */
@@ -2736,7 +2752,8 @@ $('form').addEventListener('change',e=>{const i=e.target.dataset.l;if(i===undefi
 $('form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=cur(),s=b.dataset;
   if(s.p)tab(s.p);
   else if(s.t){d.tpl=s.t;tools();preview()}
-  else if(s.c){d.color=s.c;const x=$('colors').scrollLeft;tools();$('colors').scrollLeft=x;preview()}
+  else if(s.s){surf=+s.s;tools();$('colors').scrollLeft=0}
+  else if(s.c){dye(d,s.c);const x=$('colors').scrollLeft;tools();$('colors').scrollLeft=x;preview()}
   else if(b.id==='up'||b.id==='swap')$('file').click();
   else if(s.m){d.mode=s.m;pics();preview()}
   else if(b.id==='drop'){['img','ar','mode','fx','fy','alpha'].forEach(k=>delete d[k]);pics();preview()}
@@ -2831,7 +2848,7 @@ function faces(d,[,,w,h,b]){
   const R=(a,z,e='')=>`<div class="r ${e}"><div>${a}</div><div>${z}</div></div>`;
   const ws=name.trim().split(/\s+/),stack=[...ws.slice(0,2),ws.slice(2).join(' ')].filter(Boolean).map(esc).join('<br>');
   const face=(k,inner,bare='')=>`<div class="pf ${k}${bare.startsWith('<div class="ph "')?' pic':''}" style="--c:${c};--o:${onC(c)};--k:${inkC(c)};--s:${/\bw\b/.test(k)?'#65676f':onC(c)};--b:${b*4}px;width:${(w+2*b)*4}px;height:${(h+2*b)*4}px">${bare}<div class="in">${inner}</div></div>`;
-  return{
+  const sheets={
     person:()=>[face('',big(esc(name),'up" style="font-weight:400')+R('',p(d.intro)),ph()),face('w',R(lo,p(d.role)+p(d.city,'s'))+rows())],
     brand:()=>[face('',mk('up')+R('',p(d.intro)),ph()),face('w',R(lo,p(name)+p(d.role,'s')+p(d.city,'s'))+rows())],
     base:()=>[face('',(p(d.intro)||'<i></i>')+mk('low'),ph()),face('',R(p(name),p(d.role)+`<div style="padding-left:52px">${L}</div>`+p(d.city))+(lgo?lo:p(d.brand)))],
@@ -2843,7 +2860,9 @@ function faces(d,[,,w,h,b]){
     poster:()=>[face('',big(stack,'up" style="line-height:.88',.34),ph()),face('',R(lo,p(d.role)+p(d.city))+`<div>${p(d.intro)}<div style="height:24px"></div>${rows()}</div>`)],
     badge:()=>[face('w',`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:30px"><div style="flex:1">${lo}<div style="height:22px"></div>${big(stack,'" style="line-height:.95',.16)}</div>${por()}</div>`,`<div class="band">${p(d.role,'nm')}${p(d.city)}</div>`),face('',(p(d.intro)||'<i></i>')+rows())],
     side:()=>[face('w',`<div style="margin-left:calc(27% + 24px);height:100%;display:flex;flex-direction:column;justify-content:space-between"><div>${lo}<div style="height:12px"></div>${p(d.role)}${p(d.city,'s')}</div>${L}</div>`,`<div class="strip${photo?' pic':''}">${ph()}${big(esc(name),'',.9)}</div>`),face('',(p(d.intro)||'<i></i>')+mk('low'))]
-  }[t]()}
+  }[t]();
+  const c2=two2({...d,tpl:t}),on=SECOND[t]==='back'?[1]:t==='mono'?[0,1]:[0];
+  return c2?sheets.map((h,i)=>!on.includes(i)||/^<div class="pf [^"]* pic"/.test(h)?h:h.replace(';--b:',`;--s:${onC(c2)};--i:${onC(c2)};background:${c2};color:${onC(c2)};--b:`).replace(/color:#16171b/g,'color:inherit')):sheets}
 /* Paint a laid-out face onto a canvas, letter by letter, at any resolution. */
 function paint(face,k,crop){const o=face.getBoundingClientRect(),cv=document.createElement('canvas');cv.width=Math.round((o.width-2*crop)*k);cv.height=Math.round((o.height-2*crop)*k);
   const x=cv.getContext('2d',{willReadFrequently:true});x.scale(k,k);x.translate(-o.left-crop,-o.top-crop);x.imageSmoothingQuality='high';
