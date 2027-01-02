@@ -221,7 +221,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 #sizes [aria-pressed=true]{opacity:1;font-weight:600;border-color:currentColor}
 .pill{height:52px;border-radius:26px;font-size:16px;font-weight:550}#pdf{background:var(--on);color:var(--under)}#png{box-shadow:inset 0 0 0 1.5px}
 .pill:disabled{opacity:.6}#prt p{font-size:14px;line-height:1.5}
-#who{margin-top:auto;font-size:30px;font-weight:450;letter-spacing:-.035em;line-height:1.1;overflow-wrap:anywhere}
+#who{font-size:30px;font-weight:450;letter-spacing:-.035em;line-height:1.1;overflow-wrap:anywhere}
 #qr{display:block;margin:18px 0 10px;border-radius:6px;width:min(100%,44dvh)!important;align-self:center;background:#fff}
 #qrn,#chip,#savenote{font-size:14px;line-height:1.5}
 #qrn{text-align:center}
@@ -229,10 +229,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 #url{height:44px;margin-bottom:12px;border-bottom:1px solid;font-size:13px}
 #how{margin-top:8px;font-size:14px}
 #save{height:44px;margin-top:6px;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-#savenote{margin-bottom:auto}
+#savenote{margin:0}#nfc:not([hidden]){justify-content:center;padding-bottom:36px}
 .st{display:none}#sheet.pic .st{display:block;font-size:15px;line-height:1.45}#sheet.pic #savenote{display:none}
 #s1{order:1;margin-top:18px}#sheet.pic #save,#sheet.pic #upl,#sheet.pic #copy{height:48px;margin:10px 0 20px;border-radius:24px;font-size:16px;font-weight:550;text-align:center;text-decoration:none;color:inherit;background:none;box-shadow:inset 0 0 0 1.5px}
-#sheet.pic #save{order:2;background:var(--on);color:var(--under);box-shadow:none}#s2{order:3}#sheet.pic #upl{order:4;line-height:48px}#s3{order:5}#sheet.pic #copy{order:6}#sheet.pic #url{order:7}#sheet.pic #chip{order:8}#sheet.pic #how{order:9;margin-bottom:auto}
+#sheet.pic #save{order:2;background:var(--on);color:var(--under);box-shadow:none}#s2{order:3}#sheet.pic #upl{order:4;line-height:48px}#s3{order:5}#sheet.pic #copy{order:6}#sheet.pic #url{order:7}#sheet.pic #chip{order:8}#sheet.pic #how{order:9}
 #sheet.pic #qr{width:min(64%,30dvh)!important}
 </style>
 <dialog id="sheet" aria-labelledby="who"><div class="sh"><div class="seg" role="tablist"><button role="tab" data-o="nfc" aria-selected="true">NFC 链接</button><button role="tab" data-o="prt" aria-selected="false">印刷</button></div><button class="round" id="close" aria-label="关闭"><svg class="i" viewBox="0 0 20 20"><path d="m4.500 4.500 11 11M15.500 4.500l-11 11"/></svg></button></div>
