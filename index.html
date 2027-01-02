@@ -2,7 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<link rel="icon" href="app-icon-192.png" type="image/png">
+<link data-app rel="manifest" href="manifest.webmanifest">
+<link data-app rel="apple-touch-icon" href="app-icon-180.png">
+<meta data-app name="apple-mobile-web-app-capable" content="yes">
+<meta data-app name="mobile-web-app-capable" content="yes">
+<meta data-app name="apple-mobile-web-app-title" content="数字名片">
+<meta data-app name="theme-color" content="#eeeef0">
 <title>数字名片生成器</title>
 <meta name="claude:search" content="A phone-style app in Chinese for making digital business cards for clients. Swipe between cards on a softly tinted stage, edit style, details and contacts in a bottom panel or say them in one go, then get a full-screen QR code and a link to write to an NFC card. Also known as a digital business card maker or NFC card generator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2667,6 +2674,7 @@ const inClaude=!!window.claude||!/github\.io$/.test(location.hostname);
 const shown=location.hash.length>20?unpack(location.hash.slice(1)):null;
 addEventListener('hashchange',()=>{if(location.hash.length>20)location.reload()});
 if(shown){
+  document.querySelectorAll('[data-app]').forEach(e=>e.remove()); // a saved card opens as that card
   $('app').remove();const v=$('view');v.hidden=false;v.className='solo';v.innerHTML=card(shown,true);live(v);document.title=shown.name||shown.brand;document.documentElement.lang='en';
 }else{
 /* ---------- editor ---------- */
@@ -2862,7 +2870,7 @@ async function press(d){const box=$('press');box.innerHTML=faces(d,SIZE[sz]).joi
   /* Long details shrink a little rather than run over the edge. */
   fs.forEach(f=>{const a=f.querySelector('.in');for(let z=1;z>.66&&[...a.children].reduce((h,c)=>h+c.offsetHeight,0)>a.clientHeight;z-=.06)f.querySelectorAll('.in p').forEach(p=>{p._z=p._z||parseFloat(getComputedStyle(p).fontSize);p.style.fontSize=p._z*(z-.06)+'px'})});
   return fs}
-let turn=0;async function proof(){const me=++turn,d=cur();$('sizes').innerHTML=SIZE.map((s,i)=>`<button data-z="${i}" aria-pressed="${i===sz}"><span>${s[0]}</span><span>${s[1]}</span></button>`).join('');
+let turn=0;async function proof(){if(ready){ready.b.textContent=ready.b.dataset.t;ready=null}const me=++turn,d=cur();$('sizes').innerHTML=SIZE.map((s,i)=>`<button data-z="${i}" aria-pressed="${i===sz}"><span>${s[0]}</span><span>${s[1]}</span></button>`).join('');
   try{const fs=await press(d);if(me!==turn)return;fs.forEach((f,i)=>$('pv'+i).src=paint(f,1.1,SIZE[sz][4]*4).toDataURL())}catch(e){toastIn('预览没有画出来，换个尺寸再试')}}
 const toastIn=m=>{$('pnote').textContent=m};
 /* A small PDF by hand: one picture per page, with trim and bleed boxes. */
@@ -2877,11 +2885,17 @@ async function makePdf(fs){const[, ,w,h,b]=SIZE[sz],W=w+2*b,H=h+2*b,enc=x=>new T
     obj(n+1,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/${filt}/Length ${data.length}>>`,data);
     const cm=`q ${F2(W)} 0 0 ${F2(H)} 0 0 cm /I Do Q`;obj(n+2,`<</Length ${cm.length}>>`,enc(cm))}
   const at=len;put('xref\n0 9\n0000000000 65535 f \n'+[1,2,3,4,5,6,7,8].map(n=>String(off[n]).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size 9/Root 1 0 R>>\nstartxref\n${at}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
-const give=async(data,filename)=>{if(dl){await dl.save({filename,data});return}const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()};
-const busy=async(b,fn)=>{const t=b.textContent;b.disabled=true;b.textContent='正在准备';try{await fn()}catch{toastIn('没有下载，可以再点一次。')}b.disabled=false;b.textContent=t};
-$('pdf').onclick=()=>busy($('pdf'),async()=>{const d=cur();await give(await makePdf(await press(d)),fname(d).replace('.html','-print.pdf'))});
+let ready=null; // a finished file waiting for a fresh tap, when the phone asks for one
+const give=async(data,filename,b)=>{if(dl){await dl.save({filename,data});return}
+  /* On a phone the system share sheet can save to Photos or Files, or send it on. */
+  const file=new File([data],filename,{type:data.type});
+  if(!inClaude&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError'){ready={file,b};throw e}}return}const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()};
+const busy=async(b,fn)=>{if(ready?.b===b){const f=ready.file;ready=null;b.textContent=b.dataset.t;navigator.share({files:[f]}).catch(()=>{});return}
+  const t=b.dataset.t=b.textContent;ready=null;b.disabled=true;b.textContent='正在准备';try{await fn()}catch{if(!ready)toastIn('没有下载，可以再点一次。')}b.disabled=false;b.textContent=ready?'好了，再点一下保存':t};
+$('pdf').onclick=()=>busy($('pdf'),async()=>{const d=cur();await give(await makePdf(await press(d)),fname(d).replace('.html','-print.pdf'),$('pdf'))});
 $('png').onclick=()=>busy($('png'),async()=>{const d=cur(),fs=await press(d),a=fs.map(f=>paint(f,2,SIZE[sz][4]*4)),g=150,c=document.createElement('canvas');c.width=a[0].width+2*g;c.height=a[0].height*2+g*2.5;const x=c.getContext('2d');x.fillStyle='#e9e9eb';x.fillRect(0,0,c.width,c.height);
-  a.forEach((v,i)=>{x.save();x.shadowColor='rgba(18,20,34,.22)';x.shadowBlur=60;x.shadowOffsetY=26;x.drawImage(v,g,g+i*(v.height+g/2));x.restore()});await give(await new Promise(k=>c.toBlob(k,'image/png')),fname(d).replace('.html','.png'))});
+  a.forEach((v,i)=>{x.save();x.shadowColor='rgba(18,20,34,.22)';x.shadowBlur=60;x.shadowOffsetY=26;x.drawImage(v,g,g+i*(v.height+g/2));x.restore()});await give(await new Promise(k=>c.toBlob(k,'image/png')),fname(d).replace('.html','.png'),$('png'))});
 $('sizes').onclick=e=>{const b=e.target.closest('button');if(b){sz=+b.dataset.z;proof()}};
 document.querySelector('.seg').onclick=e=>{const o=e.target.dataset.o;if(o)side(o)};
 const side=o=>{document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.o===o));$('nfc').hidden=o!=='nfc';$('prt').hidden=o!=='prt';$('sheet').classList.toggle('prt',o==='prt');if(o==='prt')proof()};
